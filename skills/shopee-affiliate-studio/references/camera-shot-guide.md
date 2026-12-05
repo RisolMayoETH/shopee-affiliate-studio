@@ -1,44 +1,32 @@
-# Smartphone Camera & Shot List Guide (9:16 Affiliate)
+# Faceless Smartphone Camera & 3-Spot Anti-Duplicate Shot Guide (9:16)
 
-Generate a **single consolidated shot list** (`plan/shot-list.md`) after the user approves their campaign plan, so all up to 10 videos reuse one clean filming session.
+Plan all raw filming **100% faceless** across **at least 3 distinct visual spots** so a 10-video campaign looks natural and original on Shopee Video.
 
-## Smartphone Baseline Setup (Explain Simply in Bahasa Indonesia)
+## Faceless-First Framing Rules
 
-1. **Resolution & FPS:** Vertical **9:16** (`1080x1920`), **30fps** (or **60fps** specifically for slow-motion/pour/stress-test shots). Avoid ultra-wide `0.5x` for close-ups (causes distortion); prefer `1x` or `2x`.
-2. **Clean Lens & Grid:** Wipe the rear camera lens with microfiber cloth; enable `3x3 Grid` so the product sits cleanly inside the center safe zone (`middle 55%` vertically).
-3. **Lock Focus & Exposure (AE/AF Lock):** Tap and hold the product until exposure/focus locks so brightness does not flicker when hands enter frame.
-4. **Lighting (Zero Studio Required):** Place product `~45 degrees` from a bright window or soft ring light. Use a plain white paper/foam board on the opposite side to bounce shadows away. Never shoot with a bright window directly behind the product (silhouette).
-5. **Stabilization:** Use a cheap phone tripod/stand for locked shots (`Before/After`, `Unboxing`, `Comparison`), and lock elbows against torso for smooth handheld pans.
+1. **Zero Face in Frame:** Frame only the product, clean surface, and creator's hands/forearms (`POV`, `45° tabletop`, `eye-level macro`, or `over-shoulder`).
+2. **Watch Reflective Surfaces:** Check glossy plastic, chrome caps, glass cups, or mirrors so your face or messy bedroom does not reflect inside the shot.
+3. **Clean Hands & Surfaces:** Trim clutter (loose cables, envelopes, tissues, water bottles) before hitting record; neat hands build buyer trust instantly.
 
-## 6 Reusable Raw Shot Archetypes
+## Smartphone Baseline Setup (Bahasa Indonesia Explanations)
 
-Reuse these building blocks across multiple video concepts instead of forcing the user to refilm the same product angle 10 times:
+- **Format:** Vertical **9:16** (`1080x1920`), **30fps** normal, **60fps** for movement tests (tissue wind test, water drop, unboxing snap).
+- **Lens:** Use primary **`1x`** lens (`1.5x–2x` for macro details). Avoid `0.5x` ultra-wide close-ups.
+- **Exposure & Grid:** Turn on `3x3 Grid`, center the product vertically (`middle 55%` safe zone), tap & hold on the product for **AE/AF Lock**.
+- **Lighting:** ~45° next to a window or ring light + white paper/card on the opposite side to soften shadows. Never place bright backlight behind the product.
+- **Buffer:** Hold still **2 seconds before** and **2 seconds after** each action for clean Remotion cuts.
 
-| Shot Type | Framing & Angle | Camera Motion | Ideal Length | Used In Angles |
-| --- | --- | --- | --- | --- |
-| `hero-360` | Eye-level or slight 30° overhead, center frame | Slow 180°/360° lazy-susan spin or smooth side orbit | 5–6s | All videos (hero & outro) |
-| `unboxing-pov` | 45° overhead looking down at clean table | Locked tripod | 6–8s | `unboxing-first-impression`, `honest-mini-review` |
-| `hands-on-demo` | Medium shot showing hands using real feature | Locked or subtle push-in | 6–10s | `problem-solution`, `durability-stress-test`, `comparison` |
-| `macro-texture` | Close-up (`1x` zoomed in `~1.5x–2x`), crisp sidelight | Very slow horizontal slide across surface/label | 4–5s | `price-vs-value`, `aesthetic-broll-asmr`, `myth-vs-fact` |
-| `before-after-locked` | Fixed tripod exact same spot before & after use | Strictly locked (zero camera shift) | 4s before + 4s after | `problem-solution`, `before-after-proof` |
-| `scale-in-hand` | Product held naturally in hand / next to common item (e.g. phone) | Gentle tilt showing thickness/weight | 4–5s | `price-vs-value`, `honest-mini-review` |
+## Anti-Duplicate 3-Spot Shooting Method
 
-## Standardized Raw File Naming
+Instead of filming 7 clips in one spot and repeating them 10 times (high duplicate risk on Shopee), film **15–20 short clips (~5–8s each)** grouped into **3 spots**:
 
-Always assign concrete target filenames in `plan/shot-list.md` so `scripts/init-campaign.mjs check-raw` and Phase 4 editing map clips automatically:
+| Spot | Purpose | Lighting / Surface Vibe |
+| --- | --- | --- |
+| **Spot A — Active Desk / Study Table** | Functional demos, `before-after` desk setup, WFH/study angle | Clean desk mat or wood desk + neatly closed laptop/notebook corner |
+| **Spot B — Bedside / Bedroom Corner** | Nightstand placement, cozy lifestyle, quiet switch/ASMR | Soft bedsheet edge or warm lamp corner |
+| **Spot C — Bright Plain Table / Handheld POV** | Crisp `macro-texture`, `scale-in-hand`, `stress-test`, `comparison` | Bright window sidelight over clean plain/pastel mat or tiled corner |
 
-- Pattern: `raw/clip-<NN>-<short-slug>.mp4`
-- Examples:
-  - `raw/clip-01-hero-360.mp4`
-  - `raw/clip-02-unboxing-pov.mp4`
-  - `raw/clip-03-problem-scene.mp4`
-  - `raw/clip-04-demo-closeup.mp4`
-  - `raw/clip-05-stress-test.mp4`
-  - `raw/clip-06-macro-detail.mp4`
-  - `raw/clip-07-before-after.mp4`
+### Strict Clip Roles & Reuse Caps
 
-## Tips for Filming Once, Editing Ten Times
-
-- Film **2 seconds of buffer** before and after each action (easier clean trims in Remotion).
-- Keep background clear of clutter, unrelated brand logos, or personal reflections on glossy surfaces.
-- Capture clean real sound (snaps, zippers, pouring, switches) whenever possible for `aesthetic-broll-asmr` and `durability-stress-test`.
+- **`hook` (`maxUses: 1`):** Every video using raw footage gets its **own dedicated 0–3s opener**. Never reuse a hook clip across two videos!
+- **`demo` / `broll` (`maxUses: 2` max, `1` ideal):** Record **multiple variations** of your key proof (e.g., side tissue test vs front ribbon test vs close-up blade test) instead of reusing the same clip 5 times. Whenever a clip is used in 2 videos, assign **non-overlapping trim windows** (`trimStartSec` / `trimEndSec`) or mirror/zoom + distinct overlays.

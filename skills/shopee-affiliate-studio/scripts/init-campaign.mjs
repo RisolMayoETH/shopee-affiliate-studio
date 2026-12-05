@@ -5,10 +5,19 @@ import { execFileSync } from "node:child_process";
 const VIDEO_EXTS = new Set([".mp4", ".mov", ".webm", ".mkv", ".m4v"]);
 
 function slugify(value) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "") || "product-campaign";
+  return (
+    value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "product-campaign"
+  );
+}
+
+function extractRawRef(visualSource) {
+  if (!visualSource || typeof visualSource !== "string") return null;
+  const normalized = visualSource.replace(/\\/g, "/").trim();
+  const match = normalized.match(/^(raw\/[^\s(]+)/i);
+  return match ? match[1] : null;
 }
 
 function probeVideo(filePath) {
@@ -55,6 +64,92 @@ function probeVideo(filePath) {
   }
 }
 
+function auditAntiDuplicate(campaign) {
+  const errors = [];
+  const warnings = [];
+  const reqMap = new Map();
+  const spots = new Set();
+
+  for (const req of campaign.requiredRawClips || []) {
+    const fname = req.filename.replace(/\\/g, "/");
+    reqMap.set(fname, req);
+    if (req.spot) spots.add(req.spot.trim());
+  }
+
+  const clipVideos = new Map();
+  const openingClipVideos = new Map();
+  const activeVideos = (campaign.videos || []).filter(
+    (v) => v.status !== "skipped",
+  );
+
+  for (const video of activeVideos) {
+    const usedInVideo = new Set();
+    for (const rawRef of video.rawClips || []) {
+      const normalized = rawRef.replace(/\\/g, "/");
+      usedInVideo.add(normalized);
+    }
+    for (const beat of video.beats || []) {
+      const ref = extractRawRef(beat.visualSource);
+      if (!ref) continue;
+      usedInVideo.add(ref);
+      if (beat.startSec === 0) {
+        const openers = openingClipVideos.get(ref) || [];
+        openers.push(video.id);
+        openingClipVideos.set(ref, openers);
+      }
+    }
+    for (const fname of usedInVideo) {
+      const list = clipVideos.get(fname) || [];
+      list.push(video.id);
+      clipVideos.set(fname, list);
+    }
+  }
+
+  for (const [fname, videoIds] of openingClipVideos.entries()) {
+    if (videoIds.length > 1) {
+      errors.push(
+        `Opening hook clip "${fname}" reused at startSec=0 across ${videoIds.length} videos (${videoIds.join(", ")}); must be unique per video.`,
+      );
+    }
+  }
+
+  const clipUsage = {};
+  for (const [fname, videoIds] of clipVideos.entries()) {
+    clipUsage[fname] = videoIds;
+    const req = reqMap.get(fname);
+    const defaultCap = req?.role === "hook" ? 1 : 2;
+    const cap = req?.maxUses ?? defaultCap;
+    if (videoIds.length > cap) {
+      errors.push(
+        `Clip "${fname}" (role=${req?.role ?? "unregistered"}) used in ${videoIds.length} videos (${videoIds.join(", ")}), exceeding maxUses=${cap}.`,
+      );
+    }
+    if (req?.role === "hook" && videoIds.length > 1) {
+      errors.push(
+        `Hook clip "${fname}" is marked role="hook" and cannot appear in >1 video (${videoIds.join(", ")}).`,
+      );
+    }
+  }
+
+  if (campaign.faceless === false) {
+    warnings.push("Campaign has faceless=false; skill default is faceless=true.");
+  }
+  if (activeVideos.length >= 6 && spots.size < 3) {
+    warnings.push(
+      `Only ${spots.size} distinct spot(s) across ${activeVideos.length} videos; shoot across >= 3 distinct spots to prevent Shopee duplicate detection.`,
+    );
+  }
+
+  return {
+    passed: errors.length === 0,
+    faceless: campaign.faceless !== false,
+    distinctSpots: spots.size,
+    errors,
+    warnings,
+    clipUsage,
+  };
+}
+
 function runInit(campaignDirArg, productName, force) {
   if (!campaignDirArg || !productName) {
     console.error(
@@ -74,6 +169,7 @@ function runInit(campaignDirArg, productName, force) {
       campaignId: slugify(productName),
       createdAt: new Date().toISOString(),
       language: "id-ID",
+      faceless: true,
       product: {
         name: productName,
         category: "",
@@ -150,6 +246,7 @@ function runCheckRaw(campaignDirArg) {
   });
 
   const missingRequired = [];
+  let antiDuplicate = null;
   if (fs.existsSync(campaignJsonPath)) {
     const campaign = JSON.parse(fs.readFileSync(campaignJsonPath, "utf8"));
     const presentSet = new Set(inspected.map((c) => c.filename));
@@ -159,14 +256,16 @@ function runCheckRaw(campaignDirArg) {
         missingRequired.push(normalized);
       }
     }
+    antiDuplicate = auditAntiDuplicate(campaign);
   }
 
   const summary = {
-    ok: missingRequired.length === 0,
+    ok: missingRequired.length === 0 && (antiDuplicate?.passed ?? true),
     action: "check-raw",
     campaignDir,
     foundCount: inspected.length,
     missingRequired,
+    antiDuplicate,
     clips: inspected,
   };
 

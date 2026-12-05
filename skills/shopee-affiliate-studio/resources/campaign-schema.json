@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "ShopeeAffiliateCampaign",
   "type": "object",
-  "required": ["campaignId", "product", "requiredRawClips", "videos"],
+  "required": ["campaignId", "faceless", "product", "requiredRawClips", "videos"],
   "properties": {
     "campaignId": {
       "type": "string",
@@ -14,6 +14,10 @@
     "language": {
       "type": "string",
       "default": "id-ID"
+    },
+    "faceless": {
+      "type": "boolean",
+      "default": true
     },
     "product": {
       "type": "object",
@@ -41,10 +45,16 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "filename", "shotType", "minDurationSec", "cameraTip"],
+        "required": ["id", "filename", "role", "spot", "maxUses", "shotType", "minDurationSec", "cameraTip"],
         "properties": {
           "id": { "type": "string" },
           "filename": { "type": "string", "pattern": "^raw/.+" },
+          "role": {
+            "type": "string",
+            "enum": ["hook", "demo", "broll"]
+          },
+          "spot": { "type": "string", "minLength": 1 },
+          "maxUses": { "type": "integer", "minimum": 1, "maximum": 2 },
           "shotType": {
             "type": "string",
             "enum": [
@@ -111,6 +121,8 @@
                 "startSec": { "type": "number", "minimum": 0 },
                 "endSec": { "type": "number", "minimum": 0 },
                 "visualSource": { "type": "string" },
+                "trimStartSec": { "type": "number", "minimum": 0 },
+                "trimEndSec": { "type": "number", "minimum": 0 },
                 "voId": { "type": "string" },
                 "captionId": { "type": "string" },
                 "sfx": { "type": "string" }

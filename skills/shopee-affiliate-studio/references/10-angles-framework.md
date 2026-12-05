@@ -1,6 +1,8 @@
-# 10-Angle Shopee Affiliate Framework
+# 10-Angle Faceless Shopee Affiliate Framework
 
-Select up to **10 distinct angles** so a batch of videos around one product never feels repetitive to viewers or platform algorithms. Customize every Bahasa Indonesia hook, demo beat, and CTA to match the uploaded product photo.
+Select up to **10 distinct angles** so a batch of videos around one product never feels repetitive or triggers duplicate-content suppression on Shopee Video. **All 10 angles default to 100% faceless execution** (hands-only POV, tabletop shots, macro close-ups, and graphic motion—no face on camera required).
+
+Each video MUST use its **own unique 0–3s hook clip** (`maxUses: 1`) and vary visual formats across at least **3 spots/backgrounds**.
 
 | # | Angle ID | Best For | Duration | Default Engine | Bahasa Indonesia Hook Formula (0–3s) | Core Visual Beats |
 | --- | --- | --- | --- | --- | --- | --- |

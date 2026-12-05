@@ -4,10 +4,10 @@ An Agent Skill that turns a single product photo into a **complete up-to-10-vide
 
 ## Workflow Overview
 
-1. **Product Intake (Photo Analysis)** — Upload a product photo (plus optional price/link/USP). The agent identifies buyer pain points, key visual proofs, and initializes a campaign workspace.
+1. **Product Intake (Photo Analysis)** — Upload a product photo (plus optional price/link/USP). The agent identifies buyer pain points, key visual proofs, and initializes a **100% faceless-first** campaign workspace.
 2. **10-Video Campaign Plan** — Plans up to 10 distinct 15–30s concepts using different psychological angles (*Problem–Solution*, *Unboxing POV*, *Before–After*, *Stress Test*, *Price vs Value*, etc.) with Bahasa Indonesia hooks, scripts, and Shopee CTAs.
-3. **Consolidated Smartphone Shot Guide** — Merges all required raw footage into one single-session 9:16 shooting checklist (`raw/clip-XX-*.mp4`) with camera angles, lighting, and movement tips so you film once for all 10 videos.
-4. **Hybrid Production (Remotion + OpenMotion)** — Audits collected raw clips and automatically routes each video to the best engine:
+3. **Anti-Duplicate Smartphone Shot Guide** — Plans **3 distinct home/table spots** + **unique 0–3s hook clips** + multi-take demo footage (`raw/clip-XX-*.mp4`) so all 10 videos look genuinely original to Shopee Video's duplicate detector, with zero face-on-camera needed.
+4. **Raw & Anti-Duplicate Audit + Hybrid Production (Remotion + OpenMotion)** — Runs automated `ffprobe` + anti-duplicate checks on `campaign.json` & `raw/`, then routes each video cleanly:
    - **Remotion**: fast batch assembly of raw smartphone footage, animated Indonesian captions, price tags, and Shopee safe-zone CTAs.
    - **OpenMotion**: high-impact 3D/typography hero motion ads, product-photo showcases, and graphic hooks.
    - **Hybrid**: OpenMotion hero hook/outro cards composited seamlessly with Remotion raw footage and captions.
