@@ -11,10 +11,14 @@ All vertical `1080x1920` affiliate videos MUST stay inside Shopee safe zones, av
 | **Right** (`x > 930px`) | Like, Comment, Share, Orange basket icon stack | Keep badges/subtitles within `x <= 930px` (**`right >= 150px`**) |
 | **Left** (`x < 48px`) | Screen edge breathing margin | Minimum `left >= 56px` |
 
-## Minimal-Emoji Clean Typography Rule
+## Minimal-Emoji Clean Typography & Preset B (Centang Emas UGC Standard)
 
-- Do **NOT** clutter pills, badges, captions, or CTAs with emojis on every beat (looks spammy/low-trust in Indonesia Shopee Video). Use **zero emojis** by default, or at most 1 deliberate emoji in a full video when genuinely helpful.
-- Never place large opaque white CTA cards over the center of the product—keep floating CTAs sleek and point directly down (`↓`) to Shopee's real **`Beli Sekarang`** card.
+1. **Default Style — Preset B (Clean Top UGC):**
+   - Use **borderless white sentence-case text with a crisp dark outline** (`paintOrder: "stroke fill"`, `WebkitTextStroke: "8px rgba(15,23,42,0.92)"`) positioned cleanly at the top safe zone (`top: 295px`, `left: 72px`, `right: 150px`), leaving the entire middle & bottom product demo unobstructed.
+   - **No boxes, no pill badges, no oversized CTA cards, no watermarks by default**, and **zero emojis**.
+   - **1.5s Opening Title -> 2–5 Word Rapid Chunks:** Show a concise plain title for the first `1.5s`, then switch rapidly to `2–5 word` spoken/action chunks synced to scene cuts.
+   - **Product in Action at `0.0s`:** Always open immediately with the product in action (never waste the first 2–3s without showing the item).
+   - **Natural Closing Line:** Close cleanly with a short casual Shopee prompt (*"Cuma XX ribuan, yuk cek keranjang"*) sitting safely above Shopee's real **`Beli Sekarang`** card.
 
 ## Shopee Anti-Duplicate & Originality Compliance
 
