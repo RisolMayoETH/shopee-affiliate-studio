@@ -60,5 +60,5 @@ Produce high-converting, **100% faceless**, **anti-duplicate** vertical (`1080x1
    ```
    Confirm zero missing files, zero duplicate violations, and fix any orientation/duration warnings.
 2. Route each video per [references/engine-routing.md](./references/engine-routing.md) (`openmotion`, `remotion`, or `hybrid`), varying layout styles and BGM/audio across the batch so Shopee does not treat outputs as duplicates.
-3. Enforce [references/shopee-compliance.md](./references/shopee-compliance.md) safe zones (`top >= 150px`, `bottom >= 340px`, `right >= 140px`).
-4. **Mandatory Verification:** Verify every output MP4 with `ffprobe` (`1080x1920`, `30fps`, H.264 `yuv420p` + AAC), update `campaign.json` (`status: "rendered"`, `outputPath`), and remind the user to upload gradually (1–2 videos/day).
+3. Enforce [references/shopee-compliance.md](./references/shopee-compliance.md) safe zones (`top >= 265px`, `bottom >= 775px`, `right >= 150px`) and clean minimal-emoji copy on all overlays.
+4. **Mandatory Verification:** Verify every output MP4 with `ffprobe` (`1080x1920`, `30fps`, H.264 `yuv420p` + AAC), extract keyframes to confirm cut-to-overlay sync, update `campaign.json` (`status: "rendered"`, `outputPath`), and remind the user to upload gradually (1–2 videos/day).

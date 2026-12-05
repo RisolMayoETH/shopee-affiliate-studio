@@ -2,14 +2,19 @@
 
 All vertical `1080x1920` affiliate videos MUST stay inside Shopee safe zones, avoid overclaim copy, and pass originality/anti-duplicate checks.
 
-## 1080x1920 Safe-Zone Margins
+## 1080x1920 Safe-Zone Margins (Calibrated Against Live Shopee Video UI)
 
-| Edge | Reserved UI Overlay on Shopee Video / TikTok | Required Safe Padding |
+| Edge | Reserved UI Overlay on Shopee Video | Required Safe Padding |
 | --- | --- | --- |
-| **Top** (`y < 150px`) | Status bar, live/tabs/search icons | Start main hook text at `y >= 150px` |
-| **Bottom** (`y > 1580px`) | Orange product basket card, creator handle, caption, sound ticker | Keep subtitles, badges, and CTAs at `y <= 1560px` (`bottom >= 360px`) |
-| **Right** (`x > 940px`) | Like, Comment, Share, Save, Audio disc stack | Keep badges/labels within `x <= 940px` (`right >= 140px`) |
-| **Left** (`x < 48px`) | Screen edge breathing margin | Minimum `left >= 48px` (`48px`–`60px` recommended) |
+| **Top** (`y < 250px`) | Status bar, Back button, `Cari` search bar | Start hooks/badges at **`y >= 265px`** |
+| **Bottom** (`y > 1180px`) | Expanded white `"Garansi Harga Terbaik"` product card, `Beli Sekarang` button, handle, caption | Keep ALL subtitles & CTA strips at **`y <= 1145px`** (**`bottom >= 775px`**) |
+| **Right** (`x > 930px`) | Like, Comment, Share, Orange basket icon stack | Keep badges/subtitles within `x <= 930px` (**`right >= 150px`**) |
+| **Left** (`x < 48px`) | Screen edge breathing margin | Minimum `left >= 56px` |
+
+## Minimal-Emoji Clean Typography Rule
+
+- Do **NOT** clutter pills, badges, captions, or CTAs with emojis on every beat (looks spammy/low-trust in Indonesia Shopee Video). Use **zero emojis** by default, or at most 1 deliberate emoji in a full video when genuinely helpful.
+- Never place large opaque white CTA cards over the center of the product—keep floating CTAs sleek and point directly down (`↓`) to Shopee's real **`Beli Sekarang`** card.
 
 ## Shopee Anti-Duplicate & Originality Compliance
 
