@@ -1,0 +1,54 @@
+# Shopee Affiliate Studio
+
+An Agent Skill that turns a single product photo into a **complete up-to-10-video Shopee Affiliate campaign**: strategy, Indonesian conversion scripts, a consolidated smartphone shot list, and hybrid video production using **Remotion** and **OpenMotion**.
+
+## Workflow Overview
+
+1. **Product Intake (Photo Analysis)** — Upload a product photo (plus optional price/link/USP). The agent identifies buyer pain points, key visual proofs, and initializes a campaign workspace.
+2. **10-Video Campaign Plan** — Plans up to 10 distinct 15–30s concepts using different psychological angles (*Problem–Solution*, *Unboxing POV*, *Before–After*, *Stress Test*, *Price vs Value*, etc.) with Bahasa Indonesia hooks, scripts, and Shopee CTAs.
+3. **Consolidated Smartphone Shot Guide** — Merges all required raw footage into one single-session 9:16 shooting checklist (`raw/clip-XX-*.mp4`) with camera angles, lighting, and movement tips so you film once for all 10 videos.
+4. **Hybrid Production (Remotion + OpenMotion)** — Audits collected raw clips and automatically routes each video to the best engine:
+   - **Remotion**: fast batch assembly of raw smartphone footage, animated Indonesian captions, price tags, and Shopee safe-zone CTAs.
+   - **OpenMotion**: high-impact 3D/typography hero motion ads, product-photo showcases, and graphic hooks.
+   - **Hybrid**: OpenMotion hero hook/outro cards composited seamlessly with Remotion raw footage and captions.
+
+## Installation
+
+Install directly from GitHub via Skills CLI:
+
+```bash
+npx skills add RisolMayoETH/shopee-affiliate-studio
+```
+
+Or copy `skills/shopee-affiliate-studio/` manually into your workspace `.agents/skills/` directory (or global `~/.gemini/config/skills/`).
+
+## Prerequisites
+
+- **Node.js >= 20** (for running helper scripts and Remotion / OpenMotion)
+- **FFmpeg & FFprobe** on `PATH` (for raw clip auditing and MP4 verification)
+- **Remotion** workspace / `remotion-best-practices` skills (for data-driven raw footage assembly)
+- **OpenMotion** Studio + MCP tools (`openmotion` / `openmotion-director` / `openmotion-template-to-video`) for motion graphics & hybrid hero intros (optional if producing Remotion-only batches)
+
+## Repository Structure
+
+```text
+shopee-affiliate-studio/
+├── README.md
+└── skills/
+    └── shopee-affiliate-studio/
+        ├── SKILL.md
+        ├── references/
+        │   ├── 10-angles-framework.md
+        │   ├── camera-shot-guide.md
+        │   ├── engine-routing.md
+        │   └── shopee-compliance.md
+        ├── resources/
+        │   └── campaign-schema.json
+        └── scripts/
+            └── init-campaign.mjs
+```
+
+## Example Prompts
+
+- *(Indonesian)*: *"Pakai skill shopee-affiliate-studio, ini foto produk botol minum 1L Rp49.000. Tolong buatkan konsep sampai 10 video affiliate Shopee dan panduan syuting HP-nya."*
+- *(English)*: *"Use shopee-affiliate-studio on this product photo and plan a 10-video Shopee affiliate batch + camera shot list."*

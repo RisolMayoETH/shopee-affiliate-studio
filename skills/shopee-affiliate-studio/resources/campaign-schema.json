@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ShopeeAffiliateCampaign",
+  "type": "object",
+  "required": ["campaignId", "product", "requiredRawClips", "videos"],
+  "properties": {
+    "campaignId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "default": "id-ID"
+    },
+    "product": {
+      "type": "object",
+      "required": ["name", "sellingPoints", "painPoints"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "category": { "type": "string" },
+        "priceDisplay": { "type": "string" },
+        "targetAudience": { "type": "string" },
+        "photoFiles": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sellingPoints": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "painPoints": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "requiredRawClips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "filename", "shotType", "minDurationSec", "cameraTip"],
+        "properties": {
+          "id": { "type": "string" },
+          "filename": { "type": "string", "pattern": "^raw/.+" },
+          "shotType": {
+            "type": "string",
+            "enum": [
+              "hero-360",
+              "unboxing-pov",
+              "hands-on-demo",
+              "macro-texture",
+              "before-after-locked",
+              "scale-in-hand",
+              "other"
+            ]
+          },
+          "minDurationSec": { "type": "number", "minimum": 1 },
+          "cameraTip": { "type": "string" },
+          "usedByVideos": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "videos": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "angle",
+          "engine",
+          "targetDurationSec",
+          "hookText",
+          "ctaText",
+          "beats",
+          "status"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "angle": { "type": "string" },
+          "engine": {
+            "type": "string",
+            "enum": ["remotion", "openmotion", "hybrid"]
+          },
+          "targetDurationSec": {
+            "type": "number",
+            "minimum": 8,
+            "maximum": 45
+          },
+          "hookText": { "type": "string" },
+          "ctaText": { "type": "string" },
+          "rawClips": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "beats": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["startSec", "endSec", "visualSource", "captionId"],
+              "properties": {
+                "startSec": { "type": "number", "minimum": 0 },
+                "endSec": { "type": "number", "minimum": 0 },
+                "visualSource": { "type": "string" },
+                "voId": { "type": "string" },
+                "captionId": { "type": "string" },
+                "sfx": { "type": "string" }
+              }
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["planned", "approved", "raw_ready", "rendered", "skipped"]
+          },
+          "outputPath": { "type": "string" }
+        }
+      }
+    }
+  }
+}
