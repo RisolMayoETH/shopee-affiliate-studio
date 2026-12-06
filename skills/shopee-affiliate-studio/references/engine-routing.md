@@ -13,8 +13,10 @@ Automatically assign and combine **Remotion** and **OpenMotion** in Phase 2 (`ca
 ## Fallback & Stability Rules
 
 1. **If OpenMotion MCP tools are not connected in the current session:** Do NOT fail the entire batch. Check whether OpenMotion Studio / MCP is available; if unavailable, either ask the user to refresh MCP Servers or automatically fall back any `openmotion` / `hybrid` graphic hooks to kinetic Remotion compositions while clearly noting the fallback.
-2. **Remotion Rendering Stability (Windows / Low-Core Hosts):**
-   - If direct Remotion MP4 encoding fails (e.g., bundled `ffmpeg.exe` / `remotion.exe` DLL init failures or `chrome-headless-shell` crashes), render `--sequence` JPEG frames using the installed system Chrome (`--concurrency=2 --gl=angle --timeout=60000`) and mux frames + BGM + SFX + voiceover cleanly via system `ffmpeg`.
+2. **Remotion Verified 3-Stage Alpha-PNG Composite Pipeline (Windows / VFR Smartphone Clips):**
+   - **Stage A (Exact Frame-Aligned Base Cut):** Normalize VFR phone clips to `30fps` BEFORE trimming (`fps=30,trim=start=<sec>:duration=<sec>,setpts=PTS-STARTPTS` and `atrim` inside `ffmpeg -filter_complex`, avoiding input-side `-ss` keyframe snapping which causes 0.5s+ cut-to-caption drift).
+   - **Stage B (Transparent PNG Sequence):** Render Remotion overlays via system Chrome with `--sequence --image-format=png --concurrency=2 --gl=angle --timeout=60000` (avoids Remotion's bundled `ffmpeg.exe`/`chrome-headless-shell` crashes on Windows).
+   - **Stage C (Final Composite & Audio Mix):** Composite `[0:v][1:v]overlay=0:0:shortest=1,format=yuv420p` and mix normalized natural audio + BGM + optional `pop` SFX via `ffmpeg` (`libx264 -crf 18 -preset veryfast`, `aac 192k`, `-movflags +faststart`).
 3. **Mandatory Post-Render Verification (`ffprobe`):**
    Every rendered deliverable (`out/v01-*.mp4` .. `out/v10-*.mp4`) MUST pass:
    - `width=1080`, `height=1920` (`9:16` portrait)

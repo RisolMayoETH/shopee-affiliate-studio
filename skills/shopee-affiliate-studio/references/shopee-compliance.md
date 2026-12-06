@@ -14,11 +14,15 @@ All vertical `1080x1920` affiliate videos MUST stay inside Shopee safe zones, av
 ## Minimal-Emoji Clean Typography & Preset B (Centang Emas UGC Standard)
 
 1. **Default Style — Preset B (Clean Top UGC):**
-   - Use **borderless white sentence-case text with a crisp dark outline** (`paintOrder: "stroke fill"`, `WebkitTextStroke: "8px rgba(15,23,42,0.92)"`) positioned cleanly at the top safe zone (`top: 295px`, `left: 72px`, `right: 150px`), leaving the entire middle & bottom product demo unobstructed.
+   - Use **borderless white sentence-case text with a crisp dark outline** (`paintOrder: "stroke fill"`) positioned cleanly at the top safe zone (`top: 290px`, `left: 60px`, `right: 144px`), leaving the entire middle & bottom product demo unobstructed:
+     - **Opening Title (`0.0–1.5s`):** `fontSize: 58`, `WebkitTextStroke: "12px rgba(15,23,42,0.92)"`.
+     - **Caption Chunks (`2–5` words):** `fontSize: 52`, `WebkitTextStroke: "10px rgba(15,23,42,0.92)"`.
    - **No boxes, no pill badges, no oversized CTA cards, no watermarks by default**, and **zero emojis**.
-   - **1.5s Opening Title -> 2–5 Word Rapid Chunks:** Show a concise plain title for the first `1.5s`, then switch rapidly to `2–5 word` spoken/action chunks synced to scene cuts.
+   - **1.5s Opening Title -> 2–5 Word Rapid Chunks:** Show a concise plain title for the first `1.5s`, then switch rapidly to `2–5 word` spoken/action chunks synced cleanly to scene cuts.
    - **Product in Action at `0.0s`:** Always open immediately with the product in action (never waste the first 2–3s without showing the item).
-   - **Natural Closing Line:** Close cleanly with a short casual Shopee prompt (*"Cuma XX ribuan, yuk cek keranjang"*) sitting safely above Shopee's real **`Beli Sekarang`** card.
+   - **No Price in Video Text by Default:** Omit price numbers from on-screen titles and captions unless the user explicitly asks to display price (Shopee's dynamic product card already shows live promo pricing).
+   - **Clean Audio Rule:** Avoid harsh/distracting `whoosh` transition SFX between raw cuts; preserve natural product audio, subtle `pop` accents only where helpful, low-volume BGM, or casual natural voiceover.
+   - **Natural Closing Line:** Close cleanly with a short, price-free Shopee prompt (*"Yuk cek keranjang sekarang"*) sitting safely above Shopee's real **`Beli Sekarang`** card.
 
 ## Shopee Anti-Duplicate & Originality Compliance
 
