@@ -69,11 +69,16 @@ function auditAntiDuplicate(campaign) {
   const warnings = [];
   const reqMap = new Map();
   const spots = new Set();
+  const cameraZones = new Set();
+  const cameraMoves = new Set();
+  const studioMode = campaign.studioMode || "single-mini-studio";
 
   for (const req of campaign.requiredRawClips || []) {
     const fname = req.filename.replace(/\\/g, "/");
     reqMap.set(fname, req);
     if (req.spot) spots.add(req.spot.trim());
+    if (req.cameraZone) cameraZones.add(req.cameraZone.trim());
+    if (req.cameraMove) cameraMoves.add(req.cameraMove.trim());
   }
 
   const clipVideos = new Map();
@@ -134,16 +139,32 @@ function auditAntiDuplicate(campaign) {
   if (campaign.faceless === false) {
     warnings.push("Campaign has faceless=false; skill default is faceless=true.");
   }
-  if (activeVideos.length >= 6 && spots.size < 3) {
-    warnings.push(
-      `Only ${spots.size} distinct spot(s) across ${activeVideos.length} videos; shoot across >= 3 distinct spots to prevent Shopee duplicate detection.`,
-    );
+  if (studioMode === "multi-spot") {
+    if (activeVideos.length >= 6 && spots.size < 3) {
+      warnings.push(
+        `Only ${spots.size} distinct spot(s) across ${activeVideos.length} videos; shoot across >= 3 distinct spots in multi-spot mode.`,
+      );
+    }
+  } else {
+    if (activeVideos.length >= 6 && cameraZones.size < 3) {
+      warnings.push(
+        `Only ${cameraZones.size} distinct cameraZone(s) across ${activeVideos.length} videos; rotate >= 3 camera height zones (Eye-Level, 45° POV, 90° Top-Down, Macro 2x) inside the mini-studio.`,
+      );
+    }
+    if (activeVideos.length >= 6 && cameraMoves.size < 5) {
+      warnings.push(
+        `Only ${cameraMoves.size} distinct cameraMove(s) across ${activeVideos.length} videos; use >= 5 distinct camera movements inside the mini-studio to maximize retention & prevent Shopee duplicate detection.`,
+      );
+    }
   }
 
   return {
     passed: errors.length === 0,
     faceless: campaign.faceless !== false,
+    studioMode,
     distinctSpots: spots.size,
+    distinctCameraZones: cameraZones.size,
+    distinctCameraMoves: cameraMoves.size,
     errors,
     warnings,
     clipUsage,
@@ -170,6 +191,7 @@ function runInit(campaignDirArg, productName, force) {
       createdAt: new Date().toISOString(),
       language: "id-ID",
       faceless: true,
+      studioMode: "single-mini-studio",
       product: {
         name: productName,
         category: "",

@@ -19,6 +19,11 @@
       "type": "boolean",
       "default": true
     },
+    "studioMode": {
+      "type": "string",
+      "enum": ["single-mini-studio", "multi-spot"],
+      "default": "single-mini-studio"
+    },
     "product": {
       "type": "object",
       "required": ["name", "sellingPoints", "painPoints"],
@@ -45,7 +50,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "filename", "role", "spot", "maxUses", "shotType", "minDurationSec", "cameraTip"],
+        "required": ["id", "filename", "role", "cameraZone", "cameraMove", "maxUses", "minDurationSec", "cameraTip"],
         "properties": {
           "id": { "type": "string" },
           "filename": { "type": "string", "pattern": "^raw/.+" },
@@ -53,7 +58,32 @@
             "type": "string",
             "enum": ["hook", "demo", "broll"]
           },
-          "spot": { "type": "string", "minLength": 1 },
+          "cameraZone": {
+            "type": "string",
+            "enum": ["zone-1-eye-level", "zone-2-pov-45", "zone-3-top-down", "zone-4-macro-2x"]
+          },
+          "cameraMove": {
+            "type": "string",
+            "enum": [
+              "push-in-glide",
+              "pull-out-reveal",
+              "plant-parallax-pan",
+              "low-angle-tilt-up",
+              "orbit-arc-spin",
+              "top-down-flatlay",
+              "foreground-depth-showcase",
+              "rack-focus-shift",
+              "macro-texture-glide",
+              "hand-cover-wipe",
+              "whip-pan-cut",
+              "table-drop-match",
+              "snap-transform-cut",
+              "pov-unboxing-asmr"
+            ]
+          },
+          "spot": { "type": "string", "description": "Optional legacy field or micro-staging note inside mini-studio" },
+          "fps": { "type": "integer", "enum": [30, 60], "default": 30 },
+          "lens": { "type": "string", "enum": ["1x", "2x"], "default": "1x" },
           "maxUses": { "type": "integer", "minimum": 1, "maximum": 2 },
           "shotType": {
             "type": "string",
